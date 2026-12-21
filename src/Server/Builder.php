@@ -446,10 +446,17 @@ final class Builder
     }
 
     /**
-     * Configures the server's pagination limit.
+     * Configures the server's pagination limit, the most items one page of a list method returns.
+     *
+     * A limit of 0 is not "unlimited": every page would come back empty with a
+     * cursor to itself, so a client following `nextCursor` never finishes.
      */
     public function setPaginationLimit(int $paginationLimit): self
     {
+        if ($paginationLimit < 1) {
+            throw new InvalidArgumentException('paginationLimit must be at least 1.');
+        }
+
         $this->paginationLimit = $paginationLimit;
 
         return $this;

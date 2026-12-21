@@ -479,7 +479,7 @@ $server = Server::builder()
 | Method | Parameters | Description |
 |--------|------------|-------------|
 | `setServerInfo()` | name, version, description?, icons?, websiteUrl?, title? | Set server identity |
-| `setPaginationLimit()` | paginationLimit | Set max items per page |
+| `setPaginationLimit()` | paginationLimit | Set max items per page (at least 1) |
 | `setInstructions()` | instructions | Set usage instructions |
 | `setCapabilities()` | serverCapabilities | Set the server capabilities and turn off automatic detection |
 | `enableExtension()` | ...extensions | Enable protocol extensions, see [Protocol extensions](../advanced/extensions.md) |

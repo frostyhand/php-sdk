@@ -47,6 +47,7 @@ use Mcp\Tests\Unit\Server\Session\Fixture\RecordingSessionLock;
 use Mcp\Tests\Unit\Server\Session\Fixture\RecordingSessionStore;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Finder\Finder;
@@ -411,6 +412,17 @@ final class BuilderTest extends TestCase
         $this->expectExceptionMessage(ProtocolVersion::V2025_11_25->value);
 
         Server::builder()->setModernVersions([ProtocolVersion::V2025_11_25]);
+    }
+
+    #[TestDox('setPaginationLimit() rejects a limit below 1, which would page through the lists forever or not at all')]
+    #[TestWith([0])]
+    #[TestWith([-1])]
+    public function testSetPaginationLimitRejectsLimitBelowOne(int $limit): void
+    {
+        $this->expectException(ServerInvalidArgumentException::class);
+        $this->expectExceptionMessage('paginationLimit must be at least 1.');
+
+        Server::builder()->setPaginationLimit($limit);
     }
 
     private static function statelessProtocol(Server $server): ?StatelessProtocol

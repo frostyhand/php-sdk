@@ -12,6 +12,7 @@ All notable changes to `mcp/sdk` will be documented in this file.
 ### Server
 
 * Fix const validation errors always reporting the expected value as null.
+* Reject a pagination limit below 1 in `Builder::setPaginationLimit()`; 0 sent every list page empty with a cursor to itself.
 
 0.10.0
 ------
